@@ -1,0 +1,242 @@
+name: '🖥️ Computer Use Browser Test'
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pull_request_number:
+        description: 'Pull request number to test'
+        required: true
+        type: number
+      query:
+        description: 'Custom query for the browser test'
+        required: false
+        type: string
+
+concurrency:
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number || github.event.issue.number || inputs.pull_request_number }}'
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: 'bash'
+
+jobs:
+  browser-test:
+    if: |
+      github.event_name == 'pull_request' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request && contains(github.event.comment.body, '/browser-test'))
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 30
+    permissions:
+      contents: 'read'
+      issues: 'write'
+      pull-requests: 'write'
+
+    steps:
+      - name: 'Checkout repository'
+        uses: 'actions/checkout@v4'
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: 'Set up Python'
+        uses: 'actions/setup-python@v5'
+        with:
+          python-version: '3.12'
+
+      - name: 'Clone and set up computer-use-preview'
+        run: |
+          git clone https://github.com/google-gemini/computer-use-preview.git /tmp/computer-use-preview
+          cd /tmp/computer-use-preview
+
+          python3 -m venv .venv
+          source .venv/bin/activate
+
+          pip install -r requirements.txt
+
+          # Install Playwright browser dependencies
+          playwright install-deps chromium
+          playwright install chromium
+
+          # Force headless mode (no GUI on Actions runner)
+          sed -i 's/headless=bool(os.environ.get("PLAYWRIGHT_HEADLESS", False))/headless=True/g' computers/playwright/playwright.py
+
+          # Fix: comment out thinking_config that causes issues
+          sed -i 's/^\(\s*\)thinking_config=types.ThinkingConfig(/\1# thinking_config=types.ThinkingConfig(/' agent.py
+          sed -i 's/^\(\s*\)include_thoughts=True/\1# include_thoughts=True/' agent.py
+          sed -i '/^\s*# include_thoughts=True/{n;s/^\(\s*\)),/\1# ),/}' agent.py
+
+      - name: 'Run browser test'
+        id: 'browser_test'
+        env:
+          GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'
+          PLAYWRIGHT_HEADLESS: 'true'
+        run: |
+          cd /tmp/computer-use-preview
+          source .venv/bin/activate
+
+          # Use custom query from workflow_dispatch, or read from manual_qa.md
+          QUERY="${{ inputs.query }}"
+          if [ -z "$QUERY" ]; then
+            QA_FILE="${GITHUB_WORKSPACE}/manual_qa.md"
+            if [ -f "$QA_FILE" ]; then
+              QUERY=$(sed -n '/^## Query$/,$ { /^## Query$/d; /^$/d; p; }' "$QA_FILE" | head -1)
+            fi
+          fi
+          if [ -z "$QUERY" ]; then
+            echo "No query found in manual_qa.md or inputs"
+            exit 1
+          fi
+
+          echo "Running query: $QUERY"
+          echo "$QUERY" > /tmp/browser_test_query.txt
+
+          # Run the test and capture output
+          set +e
+          python main.py --query "$QUERY" --env="playwright" > /tmp/browser_test_output.txt 2>&1
+          EXIT_CODE=$?
+          set -e
+
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+
+      - name: 'Resolve PR number'
+        id: 'pr_info'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER_FROM_PR: ${{ github.event.pull_request.number }}
+          PR_NUMBER_FROM_ISSUE: ${{ github.event.issue.number }}
+          PR_NUMBER_FROM_INPUT: ${{ inputs.pull_request_number }}
+        run: |
+          echo "Event name: $EVENT_NAME"
+          echo "PR number from pull_request: $PR_NUMBER_FROM_PR"
+          echo "PR number from issue: $PR_NUMBER_FROM_ISSUE"
+          echo "PR number from input: $PR_NUMBER_FROM_INPUT"
+
+          PR_NUMBER="${PR_NUMBER_FROM_PR:-${PR_NUMBER_FROM_ISSUE:-${PR_NUMBER_FROM_INPUT:-0}}}"
+          echo "Resolved PR number: $PR_NUMBER"
+          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: 'Generate AI summary'
+        if: always() && steps.pr_info.outputs.pr_number != '0' && steps.pr_info.outputs.pr_number != ''
+        id: 'ai_summary'
+        env:
+          GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'
+        run: |
+          cd /tmp/computer-use-preview
+          source .venv/bin/activate
+
+          python3 - <<'PYEOF'
+          import os, json
+          from google import genai
+
+          output = open('/tmp/browser_test_output.txt').read() if os.path.exists('/tmp/browser_test_output.txt') else 'No output captured.'
+          query = open('/tmp/browser_test_query.txt').read().strip() if os.path.exists('/tmp/browser_test_query.txt') else ''
+
+          client = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
+          response = client.models.generate_content(
+              model='gemini-2.5-flash',
+              contents=f"""You are a QA test reporter. Read the browser test output below and write a short summary (3-5 lines max).
+
+          State clearly:
+          - Did the test flow finish successfully or not?
+          - What steps were completed?
+          - If it failed, where exactly did it get stuck and why?
+
+          Keep it concise and direct. No markdown headers, just plain text lines.
+
+          Test query: {query}
+
+          Full test output:
+          {output}
+          """
+          )
+
+          summary = response.text.strip()
+          with open('/tmp/browser_test_summary.txt', 'w') as f:
+              f.write(summary)
+          PYEOF
+
+      - name: 'Comment results on PR'
+        if: always() && steps.pr_info.outputs.pr_number != '0' && steps.pr_info.outputs.pr_number != ''
+        uses: 'actions/github-script@v7'
+        with:
+          github-token: '${{ github.token }}'
+          script: |
+            const fs = require('fs');
+
+            const prNumber = parseInt('${{ steps.pr_info.outputs.pr_number }}', 10);
+            core.info(`Posting comment to PR #${prNumber}`);
+
+            const exitCode = '${{ steps.browser_test.outputs.exit_code }}';
+
+            let output = 'No output captured.';
+            try {
+              output = fs.readFileSync('/tmp/browser_test_output.txt', 'utf8');
+              core.info(`Read ${output.length} bytes of output`);
+            } catch (e) {
+              core.warning('Could not read output file: ' + e.message);
+            }
+
+            let query = 'Default test query';
+            try {
+              query = fs.readFileSync('/tmp/browser_test_query.txt', 'utf8').trim();
+            } catch (e) {}
+
+            let summary = 'Summary not available.';
+            try {
+              summary = fs.readFileSync('/tmp/browser_test_summary.txt', 'utf8').trim();
+            } catch (e) {}
+
+            const status = exitCode === '0' ? '✅' : '❌';
+            const statusText = exitCode === '0' ? 'passed' : 'failed';
+
+            const truncated = output.length > 60000 ? output.substring(0, 60000) + '\n... (truncated)' : output;
+
+            const summaryBody = [
+              `## ${status} Browser Test Summary`,
+              '',
+              summary,
+              '',
+              '---',
+              '*Summary generated by Gemini*'
+            ].join('\n');
+
+            const detailsBody = [
+              `## Detailed Report`,
+              '',
+              `**Query:** ${query}`,
+              `**Exit code:** ${exitCode}`,
+              '',
+              '<details>',
+              '<summary>Full output</summary>',
+              '',
+              '```',
+              truncated,
+              '```',
+              '',
+              '</details>',
+              '',
+              '---',
+              '*Powered by [computer-use-preview](https://github.com/google-gemini/computer-use-preview) via GitHub Actions*'
+            ].join('\n');
+
+            const summaryResponse = await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+              body: summaryBody
+            });
+            core.info(`Summary comment posted: ${summaryResponse.data.html_url}`);
+
+            const detailsResponse = await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+              body: detailsBody
+            });
+            core.info(`Details comment posted: ${detailsResponse.data.html_url}`);

@@ -1,0 +1,9 @@
+node_modules
+.env
+.git
+.gitignore
+.idx
+.github
+stitch_dogstyle
+*.md
+public/videos/*.mp4

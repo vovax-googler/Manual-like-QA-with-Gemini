@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paw-Some Costumes | Every Dog Has Its Style</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#006859",
+            "outline": "#47807c",
+            "secondary-fixed-dim": "#edc600",
+            "on-secondary-container": "#594a00",
+            "secondary-dim": "#5f4e00",
+            "on-tertiary-fixed": "#291200",
+            "secondary": "#6d5a00",
+            "background": "#d4fffa",
+            "tertiary": "#8b4b00",
+            "inverse-surface": "#001110",
+            "error-container": "#fb5151",
+            "tertiary-fixed-dim": "#f38800",
+            "surface-variant": "#97ece4",
+            "secondary-fixed": "#fdd400",
+            "surface-dim": "#88e4dc",
+            "on-secondary": "#fff2ce",
+            "error-dim": "#9f0519",
+            "error": "#b31b25",
+            "surface-container-highest": "#97ece4",
+            "surface-tint": "#006859",
+            "secondary-container": "#fdd400",
+            "primary-container": "#61f4d8",
+            "tertiary-dim": "#7a4100",
+            "on-tertiary-fixed-variant": "#592e00",
+            "surface-container-low": "#bbfdf6",
+            "on-error": "#ffefee",
+            "on-primary": "#c2ffef",
+            "on-error-container": "#570008",
+            "on-surface": "#003532",
+            "primary-fixed-dim": "#4fe5ca",
+            "surface-container-high": "#a2f1e9",
+            "inverse-on-surface": "#6ea7a2",
+            "on-secondary-fixed": "#433700",
+            "outline-variant": "#7eb8b2",
+            "tertiary-container": "#ff972d",
+            "surface-container": "#adf6ee",
+            "primary-dim": "#005a4d",
+            "on-primary-fixed-variant": "#006455",
+            "on-primary-container": "#00594c",
+            "on-surface-variant": "#296560",
+            "on-background": "#003532",
+            "inverse-primary": "#6bfde0",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#ff972d",
+            "on-secondary-fixed-variant": "#645300",
+            "on-tertiary-container": "#4d2700",
+            "surface-bright": "#d4fffa",
+            "primary-fixed": "#61f4d8",
+            "surface": "#d4fffa",
+            "on-primary-fixed": "#00443a",
+            "on-tertiary": "#fff0e6"
+          },
+          fontFamily: {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Be Vietnam Pro"],
+            "label": ["Be Vietnam Pro"]
+          },
+          borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .paw-texture {
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 4c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 6c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z' fill='%23006859' fill-opacity='0.03'/%3E%3C/svg%3E");
+    }
+    .magical-glow {
+      box-shadow: 0 0 40px rgba(0, 104, 89, 0.15);
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .loading-shimmer {
+      background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.4) 50%, transparent 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 3px solid #006859;
+      border-radius: 9999px;
+      animation: pulse-ring 1.5s ease-out infinite;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+
+  <!-- ============ TOP NAV ============ -->
+  <nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-md">
+    <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+      <a href="#" class="text-2xl font-black text-on-background tracking-tight font-headline">
+        Paw-Some Costumes
+      </a>
+      <div class="hidden md:flex gap-8 items-center">
+        <a class="text-on-background border-b-4 border-secondary-container pb-1 font-headline font-bold text-lg" href="#">Home</a>
+        <a class="text-on-surface-variant hover:text-on-background font-headline font-bold text-lg transition-colors" href="#shop">Shop</a>
+        <a class="text-on-surface-variant hover:text-on-background font-headline font-bold text-lg transition-colors cursor-pointer" onclick="openUploadModal()">Try-On</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="p-2 text-on-surface-variant hover:text-on-background transition-colors hover:scale-105 active:scale-95">
+          <span class="material-symbols-outlined">shopping_basket</span>
+        </button>
+        <button class="p-2 text-on-surface-variant hover:text-on-background transition-colors hover:scale-105 active:scale-95">
+          <span class="material-symbols-outlined">account_circle</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <header class="relative pt-32 pb-20 px-6 overflow-hidden min-h-[90vh] flex items-center">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+      <div class="space-y-8">
+        <div class="inline-flex items-center px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full text-sm font-bold tracking-widest uppercase animate-bounce">
+          New Arrival: Super Pup 2024
+        </div>
+        <h1 class="text-6xl md:text-8xl font-headline font-extrabold text-on-background leading-[1.1] tracking-tight">
+          Every Dog Has Its <span class="text-primary italic">Style</span>.
+        </h1>
+        <p class="text-xl text-on-surface-variant max-w-lg leading-relaxed">
+          Premium costumes designed for comfort, durability, and maximum cuteness. Use our AI-powered try-on to see your pup in action!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <button onclick="openUploadModal()" class="px-10 py-5 bg-primary text-on-primary rounded-full font-bold text-lg shadow-lg hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2 group">
+            <span class="material-symbols-outlined">auto_awesome</span>
+            Gemini Try-On
+          </button>
+          <a href="#shop" class="px-10 py-5 bg-secondary-container text-on-secondary-container rounded-full font-bold text-lg shadow-md hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2">
+            Explore Shop
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <div class="relative group">
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-secondary rounded-full opacity-20 blur-3xl"></div>
+        <div class="absolute -bottom-10 -right-10 w-60 h-60 bg-primary-container rounded-full opacity-30 blur-3xl"></div>
+        <div class="relative bg-surface-container rounded-xl overflow-hidden aspect-[4/5] transform lg:rotate-3 shadow-2xl">
+          <img alt="Happy dog in hero costume" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJuUnBvAKxKB70QX55D91lGZ4suhj6fcrzd3E8WpPqzGm_D83WkMgLvQcmcW8AnHX1hDmGRHCdmKZZAcmlPhm973_q3MbaIg_CVLeWWslVYDzV1CDT9eMBBnRNaEq5GbwQPAT821B-3FHb2cBYpigfsNA2QEWquxj2ZqeQT7lWee-fr8zgVbsLRAHJkBr_5IolJe9RyIjDohag4CXY16FFOgf9R_IvURtC2Y2xyItOmihsi86JN4AGVWxd-CVUiRMn-0VsSQbT-w0" />
+          <div class="absolute bottom-6 left-6 right-6 p-6 bg-surface/80 backdrop-blur-md rounded-lg shadow-lg">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-secondary-fixed filled">pets</span>
+              </div>
+              <div>
+                <p class="font-headline font-bold text-on-surface">Barnaby, 4yo Lab</p>
+                <p class="text-sm text-on-surface-variant">Wearing "Thunder Paws" Size XL</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-primary-container/20 -z-10 rounded-l-full blur-3xl"></div>
+  </header>
+
+  <!-- ============ WHY OUR COSTUMES ============ -->
+  <section class="py-24 px-6 bg-surface-container-low relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 space-y-4">
+        <h2 class="text-4xl md:text-5xl font-headline font-extrabold text-on-background">Why Our Costumes?</h2>
+        <p class="text-lg text-on-surface-variant">We put pups first. Always.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-xl transition-all border-b-8 border-primary group">
+          <div class="w-16 h-16 bg-primary-container rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-primary text-4xl">sentiment_very_satisfied</span>
+          </div>
+          <h3 class="text-2xl font-headline font-bold mb-4">Maximum Comfort</h3>
+          <p class="text-on-surface-variant leading-relaxed">Soft, breathable fabrics that won't irritate skin or restrict movement. Tail-friendly designs guaranteed.</p>
+        </div>
+        <div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-xl transition-all border-b-8 border-secondary group">
+          <div class="w-16 h-16 bg-secondary-container rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-on-secondary-container text-4xl">photo_camera</span>
+          </div>
+          <h3 class="text-2xl font-headline font-bold mb-4">Cute Photo Ops</h3>
+          <p class="text-on-surface-variant leading-relaxed">Capture memories that last forever. Our designs are optimized for high-energy puppy photoshoots.</p>
+        </div>
+        <div class="bg-surface-container-lowest p-10 rounded-xl hover:shadow-xl transition-all border-b-8 border-tertiary-container group">
+          <div class="w-16 h-16 bg-tertiary-container rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-on-tertiary-container text-4xl">straighten</span>
+          </div>
+          <h3 class="text-2xl font-headline font-bold mb-4">Simple Sizing</h3>
+          <p class="text-on-surface-variant leading-relaxed">No more guessing. Our Smart-Scale AI ensures a perfect fit from Chihuahuas to Great Danes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED BENTO GRID ============ -->
+  <section id="shop" class="py-24 px-6 paw-texture">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-[300px]">
+      <div class="lg:col-span-8 lg:row-span-2 bg-primary rounded-xl overflow-hidden relative group">
+        <img alt="Dogs in costumes" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXNGrn2AP1I69lK4v-bj3qvm1hkUxDxrf5JB-IG7_QFPNGR9dMxfV6M5dG6UfagkqxxFjl5wuCwu4w1tFmCtr6vQ4v2P8Lxhf8I_swYJAyve7kLJsDfKLC7Au14r28Ac_ECLFjieavKDx2unB3vl7bOks372yG8knIBQD8-3Bdl9rTB1mytGvM488mp5ccSvvFrE039NSqSDkqGIEtH7kINB5EeYcZvq0Y5pw1WLTqAx0Ca9-JPtR2I4NRxekCnHguRo53oQRdUDY" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-12">
+          <span class="text-secondary-fixed font-bold tracking-widest text-sm mb-2">COLLECTION 2024</span>
+          <h3 class="text-5xl font-headline font-black text-white mb-6">The Prehistoric Pack</h3>
+          <button class="w-fit px-8 py-3 bg-white text-primary rounded-full font-bold hover:bg-secondary-container transition-colors">Shop Dino Gear</button>
+        </div>
+      </div>
+      <div class="lg:col-span-4 bg-surface-container-high rounded-xl p-8 flex flex-col justify-between">
+        <div>
+          <h4 class="text-2xl font-headline font-bold mb-2">Free Delivery</h4>
+          <p class="text-on-surface-variant">On all orders over $49. Treat your pup to more!</p>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-bold text-primary uppercase">
+            <span>Progress to free shipping</span>
+            <span>$35 / $49</span>
+          </div>
+          <div class="h-4 bg-primary-container rounded-full relative">
+            <div class="h-full w-[70%] bg-secondary rounded-full relative">
+              <div class="absolute -right-2 -top-1 w-6 h-6 bg-white rounded-full shadow-md flex items-center justify-center border-2 border-secondary">
+                <span class="material-symbols-outlined text-[16px] text-secondary filled">pets</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-4 bg-secondary-container rounded-xl p-8 flex flex-col justify-center items-center text-center space-y-4">
+        <span class="material-symbols-outlined text-6xl text-on-secondary-container">loyalty</span>
+        <h4 class="text-2xl font-headline font-bold text-on-secondary-container leading-tight">Join the Bark Rewards Club</h4>
+        <p class="text-on-secondary-container/80 text-sm">Earn treats for every purchase. Redeem for exclusive gear.</p>
+        <a class="font-bold border-b-2 border-on-secondary-container cursor-pointer" href="#">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="py-24 px-6 bg-surface-container-highest">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 items-center">
+      <div class="flex-1 space-y-6">
+        <div class="text-primary font-black text-8xl opacity-20 font-headline">"</div>
+        <p class="text-3xl md:text-4xl font-headline font-bold text-on-background leading-snug">
+          Finally, a costume that doesn't make my husky look miserable! The fabric is so soft she actually fell asleep in it.
+        </p>
+        <div class="flex items-center gap-4 pt-4">
+          <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-primary">
+            <img alt="Customer portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRU7xKvSrs3gbXtu34jv7kgiXLq5ehST8LY3bSj8BZYIy6CY5qSUYCr72UF-a0id-P1AqBf0SBIQrrurUNP6f5IRqwhu3HAzPG_EKBUevuMyp3C8JXnAO2dkC0sxNlnZZKy04JzKOKbYP-YKrKd6y2iLoJL8o-x2UhcBytIgvvWTCUJMHEy5SSlDGl2DSh_vclSfUn8lE9s32w3OrjKQ3yvdrQKZqCry7Xzbg7W2p5uND4ZM2uW_TO3eiYQls88XqLEnlolacCd0Q" />
+          </div>
+          <div>
+            <p class="font-bold">Sarah Jenkins</p>
+            <p class="text-sm text-on-surface-variant">Owner of Luna the Husky</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        <div class="rounded-lg overflow-hidden h-64 mt-12">
+          <img class="w-full h-full object-cover" alt="Dog in sunglasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI8FvgVf8iv3RAZSmUZNzdERAWuIHInDHeQsygwf09uySrEmhtBbOTMBX8eUxtFbFNW6KjQpG0-0a_tagGLE5hWDwqVb6J1gIAG6xpm4sMa5Twtxi9XFYsPq6kwf4Mx7xBudWFIbjZUmZpUUqREwVQECQLHSLFVadKi0bqIku1qkpQMYLshwXGgI-cDV50XzMA5v4VBoo0wPI8w7cV3MtU1ucAur8kX4MJfrb1GRjvf6JoKjVUJix4M-pu8vAAqwskeQud_mn_YWk" />
+        </div>
+        <div class="rounded-lg overflow-hidden h-64">
+          <img class="w-full h-full object-cover" alt="Poodle in royal cape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvabxgIkqRVPUPqBpK793SRgMgW6-w64OeRNZMpMvA2uGq6TaE9ENS6QDhPKUI7K2GGPol5L51IYuaRVcE1UIBuOd9WPDteOQMg9R7e2urUA_dXBRwoFEvxUlZ7v86xPuDfMg9Gn52EEg-JMW-NdT6HYwYUq-Tgn08cnDrkEWjDMe0YI7V_T1lURZOkWgapkLKIOUBI0TdLsHpUc8vo9kbg00p1tKz2bZ9E_KJ7JSsPbcfW_LzJ2O9Yv6EyidOhOduRRpodp7OjgI" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA SECTION ============ -->
+  <section class="py-20 px-6">
+    <div class="max-w-5xl mx-auto bg-primary rounded-xl p-12 text-center text-on-primary relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none paw-texture"></div>
+      <h2 class="text-4xl md:text-6xl font-headline font-black mb-6 relative z-10">Ready to Unleash the Joy?</h2>
+      <p class="text-xl mb-10 opacity-90 max-w-2xl mx-auto relative z-10">Sign up for our newsletter and get 15% off your first pup-fit.</p>
+      <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto relative z-10" onsubmit="event.preventDefault()">
+        <input class="flex-1 px-6 py-4 rounded-full bg-white text-on-surface focus:ring-4 focus:ring-secondary outline-none border-none" placeholder="Email Address" type="email" />
+        <button class="px-8 py-4 bg-secondary-container text-on-secondary-container font-black rounded-full hover:scale-105 transition-transform active:scale-95 uppercase tracking-wider text-sm">Join the Pack</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="w-full rounded-t-[3rem] mt-20 bg-surface-dim">
+    <div class="flex flex-col md:flex-row justify-between items-center px-12 py-10 w-full max-w-7xl mx-auto">
+      <div class="mb-8 md:mb-0">
+        <div class="text-xl font-bold text-on-background font-headline mb-2">Paw-Some Costumes</div>
+        <p class="text-on-surface-variant text-sm tracking-wide">&copy; 2024 Paw-Some Costumes. Unleash the Joy.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-8">
+        <a class="text-on-surface-variant text-sm tracking-wide hover:text-tertiary-container transition-colors" href="#">Privacy Policy</a>
+        <a class="text-on-surface-variant text-sm tracking-wide hover:text-tertiary-container transition-colors" href="#">Terms of Service</a>
+        <a class="text-on-surface-variant text-sm tracking-wide hover:text-tertiary-container transition-colors" href="#">Contact Us</a>
+        <a class="text-on-surface-variant text-sm tracking-wide hover:text-tertiary-container transition-colors" href="#">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ UPLOAD MODAL ============ -->
+  <div id="uploadModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-inverse-surface/60 modal-backdrop" onclick="closeModals()"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+      <div class="bg-background rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative paw-texture">
+        <button onclick="closeModals()" class="absolute top-4 right-4 z-20 bg-surface-container-lowest/80 hover:bg-surface-container-lowest p-2 rounded-full transition-colors">
+          <span class="material-symbols-outlined text-on-surface">close</span>
+        </button>
+
+        <div class="p-6 md:p-10">
+          <header class="text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-tertiary-container rounded-full mb-6">
+              <span class="material-symbols-outlined text-on-tertiary-container text-sm filled">auto_awesome</span>
+              <span class="text-xs font-label font-bold uppercase tracking-widest text-on-tertiary-container">Gemini Try-On AI</span>
+            </div>
+            <h1 class="font-headline font-extrabold text-4xl md:text-5xl text-on-background mb-4 tracking-tight">
+              Let's See Your Pup!
+            </h1>
+            <p class="text-on-surface-variant text-lg max-w-xl mx-auto leading-relaxed">
+              Upload a photo or snap a new one to start the Gemini Try-On magic.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <!-- Preview Area -->
+            <div class="md:col-span-7 bg-surface-container-lowest rounded-xl p-8 flex flex-col items-center justify-center text-center shadow-[0_20px_40px_rgba(0,53,50,0.08)] relative overflow-hidden group">
+              <div class="absolute -top-12 -right-12 w-48 h-48 bg-primary-container/30 rounded-full blur-3xl group-hover:bg-primary-container/50 transition-colors duration-500"></div>
+              <div class="relative z-10" id="uploadPreviewArea">
+                <div class="w-64 h-64 mx-auto mb-6 bg-surface-container rounded-full flex items-center justify-center border-4 border-dashed border-outline-variant/30 overflow-hidden" id="previewCircle">
+                  <span class="material-symbols-outlined text-6xl text-outline-variant/40">pets</span>
+                </div>
+                <p class="font-headline font-bold text-xl text-primary mb-2">Ready for a makeover?</p>
+                <p class="text-on-surface-variant text-sm px-8">Your dog's photo will appear here for the AI to work its magic.</p>
+              </div>
+              <div class="absolute bottom-6 right-6 bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-bold text-xs uppercase tracking-widest flex items-center gap-2 shadow-md">
+                <span class="material-symbols-outlined text-sm filled">auto_awesome</span>
+                AI Powered
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="md:col-span-5 flex flex-col gap-6">
+              <button onclick="triggerFileUpload()" class="flex-1 bg-surface-container-low hover:bg-surface-container transition-all duration-300 p-8 rounded-xl flex flex-col items-start justify-between text-left group border-2 border-transparent hover:border-primary/20 hover:scale-[1.02]">
+                <div class="bg-primary text-on-primary w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-3xl">upload_file</span>
+                </div>
+                <div>
+                  <h3 class="font-headline font-bold text-2xl text-on-background mb-2">Upload Photo</h3>
+                  <p class="text-on-surface-variant text-sm">Choose a clear photo from your gallery showing your dog standing or sitting.</p>
+                </div>
+              </button>
+              <button onclick="triggerCamera()" class="flex-1 bg-secondary-container text-on-secondary-container p-8 rounded-xl flex flex-col items-start justify-between text-left group hover:scale-[1.02] transition-transform shadow-lg border-2 border-transparent hover:border-on-secondary-container/10">
+                <div class="bg-on-secondary-container text-secondary-container w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform">
+                  <span class="material-symbols-outlined text-3xl">photo_camera</span>
+                </div>
+                <div>
+                  <h3 class="font-headline font-bold text-2xl mb-2">Take a Picture</h3>
+                  <p class="text-on-secondary-container/80 text-sm">Use your device camera to snap a fresh portrait of your pup right now.</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Photos History -->
+          <div class="mt-10">
+            <h2 class="text-xl font-headline font-extrabold text-on-background mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary">history</span>
+              Recent Photos
+            </h2>
+            <div class="flex gap-4 overflow-x-auto pb-2" id="photoHistory">
+              <button onclick="selectHistoryPhoto('/my-dog-02.png')" class="shrink-0 group">
+                <div class="w-24 h-24 rounded-xl overflow-hidden border-3 border-transparent group-hover:border-secondary transition-all group-hover:scale-105 shadow-md group-hover:shadow-xl">
+                  <img src="/my-dog-02.png" alt="My dog" class="w-full h-full object-cover" />
+                </div>
+                <p class="text-xs text-on-surface-variant mt-1.5 text-center group-hover:text-primary transition-colors">My Dog</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tip -->
+          <div class="mt-8 bg-tertiary-container/10 p-6 rounded-lg flex items-start gap-4 border-l-8 border-tertiary-container">
+            <span class="material-symbols-outlined text-tertiary text-3xl">lightbulb</span>
+            <div>
+              <h4 class="font-bold text-on-tertiary-container font-headline">Quick Tip for Best Results</h4>
+              <p class="text-on-tertiary-container/80 text-sm leading-relaxed">Make sure your dog is well-lit and facing the camera. This helps Gemini accurately map the costume to their unique body shape!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" class="hidden" onchange="handleFileSelect(event)" />
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleFileSelect(event)" />
+  </div>
+
+  <!-- ============ TRY-ON MODAL ============ -->
+  <div id="tryonModal" class="fixed inset-0 z-[100] hidden">
+    <div class="absolute inset-0 bg-inverse-surface/60 modal-backdrop" onclick="closeModals()"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+      <div class="bg-background rounded-xl max-w-7xl w-full max-h-[90vh] overflow-y-auto relative paw-texture">
+        <button onclick="closeModals()" class="absolute top-4 right-4 z-20 bg-surface-container-lowest/80 hover:bg-surface-container-lowest p-2 rounded-full transition-colors">
+          <span class="material-symbols-outlined text-on-surface">close</span>
+        </button>
+
+        <div class="p-6 md:p-10">
+          <section class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-tertiary-container rounded-full mb-4">
+              <span class="material-symbols-outlined text-on-tertiary-container text-sm filled">auto_awesome</span>
+              <span class="text-xs font-label font-bold uppercase tracking-widest text-on-tertiary-container">Gemini Try-On AI</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-headline font-extrabold text-on-background leading-tight">
+              See Your Pup in <span class="text-primary italic">Magic</span>
+            </h1>
+            <p class="mt-3 text-base text-on-surface-variant max-w-2xl mx-auto">
+              Preview any costume on your best friend with AI-powered realism.
+            </p>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Main comparison area -->
+            <div class="lg:col-span-8 bg-surface-container-low rounded-xl p-6 md:p-8 magical-glow relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+
+              <div class="flex flex-col md:flex-row gap-6 relative z-10">
+                <!-- Original -->
+                <div class="flex-1 space-y-3">
+                  <div class="relative aspect-[4/5] bg-surface-container-highest rounded-lg overflow-hidden">
+                    <img id="originalPhoto" class="w-full h-full object-cover" src="" alt="Original photo" />
+                    <div class="absolute bottom-4 left-4 bg-surface/80 backdrop-blur-md px-4 py-2 rounded-full text-xs font-bold text-primary">
+                      ORIGINAL PHOTO
+                    </div>
+                    <button onclick="openUploadModal()" class="absolute top-4 right-4 bg-white/90 hover:bg-white p-3 rounded-full shadow-xl transition-all active:scale-95">
+                      <span class="material-symbols-outlined text-primary">upload</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex items-center justify-center">
+                  <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-on-secondary shadow-lg z-20 relative pulse-ring">
+                    <span class="material-symbols-outlined font-bold">auto_fix_high</span>
+                  </div>
+                </div>
+
+                <!-- Generated -->
+                <div class="flex-1 space-y-3">
+                  <div class="relative aspect-[4/5] bg-surface-container-highest rounded-lg overflow-hidden border-4 border-secondary-container shadow-2xl" id="generatedContainer">
+                    <!-- Loading state -->
+                    <div id="generatingOverlay" class="absolute inset-0 bg-surface-container-highest flex flex-col items-center justify-center z-10 hidden">
+                      <div class="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+                      <p class="font-headline font-bold text-primary">Generating...</p>
+                      <p class="text-sm text-on-surface-variant mt-1">Gemini is working its magic</p>
+                    </div>
+                    <!-- Placeholder -->
+                    <div id="generatedPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+                      <span class="material-symbols-outlined text-6xl text-outline-variant/30 mb-4">auto_awesome</span>
+                      <p class="text-on-surface-variant text-sm">Select a costume to see the AI transformation</p>
+                    </div>
+                    <!-- Result image -->
+                    <img id="generatedPhoto" class="w-full h-full object-cover hidden" src="" alt="AI generated costume" />
+                    <div id="generatedBadge" class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-[10px] font-black tracking-widest uppercase hidden">
+                      AI GENERATED
+                    </div>
+                    <div id="costumeBadge" class="absolute bottom-4 left-4 bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 hidden">
+                      <span class="material-symbols-outlined text-sm">theater_comedy</span>
+                      <span id="costumeBadgeText">CLOWN</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Error display -->
+              <div id="errorDisplay" class="mt-4 bg-error-container/10 border-l-4 border-error-container p-4 rounded-lg hidden">
+                <p class="text-error text-sm font-bold" id="errorText"></p>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="mt-8 flex flex-wrap gap-4 justify-between items-center border-t border-outline-variant/10 pt-6">
+                <div class="flex gap-4 flex-wrap">
+                  <button onclick="downloadImage()" id="downloadBtn" class="flex items-center gap-2 bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:brightness-110 transition-all active:scale-95 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    <span class="material-symbols-outlined">download</span>
+                    Download
+                  </button>
+                  <button onclick="shareImage()" id="shareBtn" class="flex items-center gap-2 bg-surface-container-lowest text-primary border-2 border-primary/10 px-6 py-3 rounded-full font-bold hover:bg-surface-container transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    <span class="material-symbols-outlined">share</span>
+                    Share
+                  </button>
+                  <button onclick="generateVideo()" id="videoBtn" class="flex items-center gap-2 bg-tertiary-container text-on-tertiary-container px-8 py-3 rounded-full font-bold hover:brightness-110 transition-all active:scale-95 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    <span class="material-symbols-outlined">movie</span>
+                    Generate Video
+                  </button>
+                </div>
+                <p class="text-xs text-on-surface-variant italic font-medium">Ready for Instagram? Tag #PawSomeAI</p>
+              </div>
+
+              <!-- Video section -->
+              <div id="videoSection" class="mt-6 hidden">
+                <!-- Video loading state -->
+                <div id="videoLoadingOverlay" class="bg-surface-container-highest rounded-xl p-8 flex flex-col items-center justify-center text-center hidden">
+                  <div class="w-16 h-16 border-4 border-tertiary border-t-transparent rounded-full animate-spin mb-4"></div>
+                  <p class="font-headline font-bold text-tertiary text-lg">Generating Video...</p>
+                  <p class="text-sm text-on-surface-variant mt-2">Veo is bringing your pup to life! This may take 1-2 minutes.</p>
+                </div>
+                <!-- Video player -->
+                <div id="videoPlayerContainer" class="hidden">
+                  <div class="bg-surface-container-highest rounded-xl overflow-hidden shadow-xl">
+                    <video id="videoPlayer" class="w-full rounded-t-xl" controls playsinline>
+                      Your browser does not support the video tag.
+                    </video>
+                    <div class="p-4 flex items-center justify-between">
+                      <div class="flex items-center gap-2 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined text-tertiary text-sm filled">auto_awesome</span>
+                        Generated with Veo 3.1
+                      </div>
+                      <a id="downloadVideoBtn" href="#" download class="flex items-center gap-2 bg-tertiary-container text-on-tertiary-container px-6 py-2 rounded-full font-bold text-sm hover:brightness-110 transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-sm">download</span>
+                        Download Video
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Costume selector sidebar -->
+            <div class="lg:col-span-4 space-y-6">
+              <div class="bg-surface-container-high rounded-xl p-6 shadow-sm">
+                <h2 class="text-xl font-headline font-extrabold text-on-surface mb-5 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary">grid_view</span>
+                  Select Costume
+                </h2>
+                <div class="grid grid-cols-1 gap-3" id="costumeList">
+                  <!-- Clown -->
+                  <button onclick="selectCostume('clown', this)" class="costume-btn group flex items-center p-4 bg-surface-container-lowest rounded-lg border-2 border-secondary transition-all transform hover:-translate-y-1" data-costume="clown">
+                    <div class="w-14 h-14 rounded-md overflow-hidden bg-secondary-container/20 mr-4 shrink-0">
+                      <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4wpyWr7IFyfwXPqKlln3PYg8ZvTVnoawS0DPKxOlon6LSJbSTA4geKTJMSvEuSmEjOQV5faChdsACWPkDSHIMroag-qwNDwm03tqyN_by08PNx8CtETQl29k8RLn0ctEa4ohR1tg9P1NR1TPJijAWX4njhIGOI29eCbiy0QsYsQi1K--7NtYZHFkSexCq7jg2kDt_9tWcCHEcimxs7sY4ku3HGoxihrTcT5H-gzHbyUlXgmlqzSn4WVSQoOvm4DL7w0jAfDrXXMk" alt="Clown costume" />
+                    </div>
+                    <div class="flex-1 text-left">
+                      <p class="font-bold text-on-surface">Clown</p>
+                      <p class="text-xs text-on-surface-variant">The Silly Performer</p>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary costume-check filled">check_circle</span>
+                  </button>
+                  <!-- Superhero -->
+                  <button onclick="selectCostume('superhero', this)" class="costume-btn group flex items-center p-4 bg-surface-container-lowest/50 rounded-lg border-2 border-transparent hover:border-primary/30 transition-all transform hover:-translate-y-1" data-costume="superhero">
+                    <div class="w-14 h-14 rounded-md overflow-hidden bg-primary/10 mr-4 shrink-0">
+                      <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNuKX-Qq0uIrfjl5r2Axgp6U7qcazBW4eIjkTdLQ24TIo3_Ya4Gn3Me5u7-8uNx0M5AxitXct9Yub-P57G1s3x-vdqoGOW0Z1yaUxUQ9-FyuUyDt-5hJBNDxZhZBj59WYCn1-uEDnFimo3-A41lbTqvNqq2FjNgmxsS3_IGCDLLYBXMk0zGF77CJ92Ha1tLnDNe0GfxRVQ_lWwUOgQKxL6u3JIeO99lSveZbj5uXXBJZS3K_sjNMC0GDdtpbrcH2Z2yleH06wac6w" alt="Superhero costume" />
+                    </div>
+                    <div class="flex-1 text-left">
+                      <p class="font-bold text-on-surface group-hover:text-primary transition-colors">Superhero</p>
+                      <p class="text-xs text-on-surface-variant">The Bark Knight</p>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary costume-check filled hidden">check_circle</span>
+                  </button>
+                  <!-- Pirate -->
+                  <button onclick="selectCostume('pirate', this)" class="costume-btn group flex items-center p-4 bg-surface-container-lowest/50 rounded-lg border-2 border-transparent hover:border-primary/30 transition-all transform hover:-translate-y-1" data-costume="pirate">
+                    <div class="w-14 h-14 rounded-md overflow-hidden bg-primary/10 mr-4 shrink-0">
+                      <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQgGKZVxBp7p-hACvTetyqjYtInCvLSXAJF96gFdffwMoDMxVkwtPjp7s0AYyqAzGghv1k5yAm9qS9XeQ6QdjNs695wVvaO7evIURVunusoV7wB50jZAle2JB3Dov4hi3z5UlYRByxg0xhqo3a6MIYUpb4ZHdnYadks94u_9FnU99pQErj5d4EzdXsS60CCylZnCKfsfoJXVY1CM_whCfQZzJJEwwLYLmF9filltsB8NiZkjXV2hOaRCO0DAoz2XWt9JhPs6cviOA" alt="Pirate costume" />
+                    </div>
+                    <div class="flex-1 text-left">
+                      <p class="font-bold text-on-surface group-hover:text-primary transition-colors">Pirate</p>
+                      <p class="text-xs text-on-surface-variant">The Sea Barker</p>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary costume-check filled hidden">check_circle</span>
+                  </button>
+                  <!-- Dinosaur -->
+                  <button onclick="selectCostume('dinosaur', this)" class="costume-btn group flex items-center p-4 bg-surface-container-lowest/50 rounded-lg border-2 border-transparent hover:border-primary/30 transition-all transform hover:-translate-y-1" data-costume="dinosaur">
+                    <div class="w-14 h-14 rounded-md overflow-hidden bg-primary/10 mr-4 shrink-0">
+                      <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9SGmoYNZfww2Dg6-iCXRdENNDtbkDsRvHwC2xEFagll_QlIqakW4y6ao3c-3hzcJ9qvbk-UXpY2UIdsDUha1urXIM7_3MEKfOvMbyUyN6lMxep3zystbVhkpd-6FGtv7EyEaoc6mJs0dXJ1wdr9q-_PfRRxg-IVSmYNxhjDJu1lyQd8n_vogvdv07uBnim5zyFFwv9BjLeSMfS2NgmHwBZw_yR_wZvVcI96vVlgSXRcuSVX_IdbD8KzYkm_EBniMZ61FO1rIhFac" alt="Dinosaur costume" />
+                    </div>
+                    <div class="flex-1 text-left">
+                      <p class="font-bold text-on-surface group-hover:text-primary transition-colors">Dinosaur</p>
+                      <p class="text-xs text-on-surface-variant">The Prehistoric Pup</p>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary costume-check filled hidden">check_circle</span>
+                  </button>
+                  <!-- Royal King -->
+                  <button onclick="selectCostume('royal', this)" class="costume-btn group flex items-center p-4 bg-surface-container-lowest/50 rounded-lg border-2 border-transparent hover:border-primary/30 transition-all transform hover:-translate-y-1" data-costume="royal">
+                    <div class="w-14 h-14 rounded-md overflow-hidden bg-primary/10 mr-4 shrink-0">
+                      <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7zKUhhL9W_nfMsLZq0nVTv98wkcJXanAMmIrhFPs5HPDlKLvIwv0J9BTMMFV-IgvsDJQgt4jW8meKxGWmFxMdRPFXUsw6pwteGIaLO43j0rxXh1n9SC1R1faW0VJ_LFsFXFsp8giHma4Da9hsKsKn19SFR3_l4vYEAMkk08g9AbVQIY1JymQx09Q7qafiKs8-zbEkRKypjH70AzmxgL8T454tSDvy0szEhdFjZieJDDTzW7kun1xCmPtWecK4EU6LolqfYvMloA0" alt="Royal King costume" />
+                    </div>
+                    <div class="flex-1 text-left">
+                      <p class="font-bold text-on-surface group-hover:text-primary transition-colors">Royal King</p>
+                      <p class="text-xs text-on-surface-variant">The Goodest Majesty</p>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary costume-check filled hidden">check_circle</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Free Shipping widget -->
+              <div class="bg-primary p-6 rounded-xl shadow-lg relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-container/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <h3 class="text-white font-headline font-bold mb-2 relative z-10">Free Shipping!</h3>
+                <p class="text-on-primary/80 text-sm mb-4 relative z-10">You're just $15 away from free delivery.</p>
+                <div class="h-4 bg-primary-dim rounded-full overflow-hidden relative z-10">
+                  <div class="h-full bg-secondary w-3/4 rounded-full flex items-center justify-end pr-1 transition-all duration-1000">
+                    <span class="material-symbols-outlined text-[12px] text-on-secondary filled">pets</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    let uploadedImageBase64 = null;
+    let uploadedImageMimeType = 'image/jpeg';
+    let selectedCostume = 'clown';
+    let generatedImageBase64 = null;
+    let generatedImageMimeType = 'image/png';
+
+    function openUploadModal() {
+      document.getElementById('uploadModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openTryOnModal() {
+      document.getElementById('uploadModal').classList.add('hidden');
+      document.getElementById('tryonModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (uploadedImageBase64) {
+        document.getElementById('originalPhoto').src = `data:${uploadedImageMimeType};base64,${uploadedImageBase64}`;
+      }
+    }
+
+    function closeModals() {
+      document.getElementById('uploadModal').classList.add('hidden');
+      document.getElementById('tryonModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function triggerFileUpload() {
+      document.getElementById('fileInput').click();
+    }
+
+    async function selectHistoryPhoto(src) {
+      const response = await fetch(src);
+      const blob = await response.blob();
+      uploadedImageMimeType = blob.type || 'image/jpeg';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        uploadedImageBase64 = dataUrl.split(',')[1];
+
+        const previewCircle = document.getElementById('previewCircle');
+        previewCircle.innerHTML = `<img class="w-full h-full object-cover" src="${dataUrl}" alt="Your dog" />`;
+
+        const previewArea = document.getElementById('uploadPreviewArea');
+        previewArea.querySelector('p.font-headline').textContent = 'Looking great!';
+        previewArea.querySelector('p.text-on-surface-variant').textContent = 'Your pup is ready for a costume makeover.';
+
+        setTimeout(() => openTryOnModal(), 800);
+      };
+      reader.readAsDataURL(blob);
+    }
+
+    function triggerCamera() {
+      document.getElementById('cameraInput').click();
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      uploadedImageMimeType = file.type || 'image/jpeg';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        uploadedImageBase64 = dataUrl.split(',')[1];
+
+        const previewCircle = document.getElementById('previewCircle');
+        previewCircle.innerHTML = `<img class="w-full h-full object-cover" src="${dataUrl}" alt="Your dog" />`;
+
+        const previewArea = document.getElementById('uploadPreviewArea');
+        previewArea.querySelector('p.font-headline').textContent = 'Looking great!';
+        previewArea.querySelector('p.text-on-surface-variant').textContent = 'Your pup is ready for a costume makeover.';
+
+        setTimeout(() => openTryOnModal(), 800);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function selectCostume(costume, btn) {
+      selectedCostume = costume;
+
+      document.querySelectorAll('.costume-btn').forEach(b => {
+        b.classList.remove('border-secondary');
+        b.classList.add('border-transparent');
+        b.querySelector('.costume-check').classList.add('hidden');
+        const img = b.querySelector('img');
+        if (img) img.classList.add('grayscale');
+      });
+
+      btn.classList.remove('border-transparent');
+      btn.classList.add('border-secondary');
+      btn.querySelector('.costume-check').classList.remove('hidden');
+      const img = btn.querySelector('img');
+      if (img) img.classList.remove('grayscale');
+
+      if (uploadedImageBase64) {
+        generateCostume();
+      }
+    }
+
+    async function generateCostume() {
+      const overlay = document.getElementById('generatingOverlay');
+      const placeholder = document.getElementById('generatedPlaceholder');
+      const photo = document.getElementById('generatedPhoto');
+      const badge = document.getElementById('generatedBadge');
+      const costumeBadge = document.getElementById('costumeBadge');
+      const errorDisplay = document.getElementById('errorDisplay');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const shareBtn = document.getElementById('shareBtn');
+
+      errorDisplay.classList.add('hidden');
+      overlay.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+      photo.classList.add('hidden');
+      badge.classList.add('hidden');
+      costumeBadge.classList.add('hidden');
+      downloadBtn.disabled = true;
+      shareBtn.disabled = true;
+
+      try {
+        const response = await fetch('/api/tryon', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image: uploadedImageBase64,
+            mimeType: uploadedImageMimeType,
+            costume: selectedCostume
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed to generate image');
+        }
+
+        generatedImageBase64 = data.image;
+        generatedImageMimeType = data.mimeType;
+        photo.src = `data:${data.mimeType};base64,${data.image}`;
+        photo.classList.remove('hidden');
+        badge.classList.remove('hidden');
+        costumeBadge.classList.remove('hidden');
+        document.getElementById('costumeBadgeText').textContent = selectedCostume.toUpperCase();
+        downloadBtn.disabled = false;
+        shareBtn.disabled = false;
+        document.getElementById('videoBtn').disabled = false;
+        document.getElementById('videoSection').classList.add('hidden');
+        document.getElementById('videoPlayerContainer').classList.add('hidden');
+        document.getElementById('videoLoadingOverlay').classList.add('hidden');
+      } catch (err) {
+        errorDisplay.classList.remove('hidden');
+        document.getElementById('errorText').textContent = err.message;
+        placeholder.classList.remove('hidden');
+      } finally {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function downloadImage() {
+      if (!generatedImageBase64) return;
+      const a = document.createElement('a');
+      a.href = `data:image/png;base64,${generatedImageBase64}`;
+      a.download = `pawsome-${selectedCostume}-tryon.png`;
+      a.click();
+    }
+
+    async function shareImage() {
+      if (!generatedImageBase64) return;
+      if (navigator.share) {
+        try {
+          const blob = await (await fetch(`data:image/png;base64,${generatedImageBase64}`)).blob();
+          const file = new File([blob], `pawsome-${selectedCostume}.png`, { type: 'image/png' });
+          await navigator.share({ title: 'Paw-Some Costumes Try-On', text: 'Check out my pup in this costume! #PawSomeAI', files: [file] });
+        } catch (e) { /* user cancelled */ }
+      } else {
+        downloadImage();
+      }
+    }
+
+    async function generateVideo() {
+      if (!generatedImageBase64) return;
+
+      const videoSection = document.getElementById('videoSection');
+      const videoLoading = document.getElementById('videoLoadingOverlay');
+      const videoPlayerContainer = document.getElementById('videoPlayerContainer');
+      const videoPlayer = document.getElementById('videoPlayer');
+      const videoBtn = document.getElementById('videoBtn');
+      const errorDisplay = document.getElementById('errorDisplay');
+
+      videoSection.classList.remove('hidden');
+      videoLoading.classList.remove('hidden');
+      videoPlayerContainer.classList.add('hidden');
+      errorDisplay.classList.add('hidden');
+      videoBtn.disabled = true;
+
+      try {
+        const response = await fetch('/api/generate-video', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image: generatedImageBase64,
+            mimeType: generatedImageMimeType,
+            costume: selectedCostume
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed to generate video');
+        }
+
+        videoPlayer.src = data.videoUrl;
+        document.getElementById('downloadVideoBtn').href = data.videoUrl;
+        document.getElementById('downloadVideoBtn').download = `pawsome-${selectedCostume}-walk.mp4`;
+        videoPlayerContainer.classList.remove('hidden');
+        videoPlayer.play();
+      } catch (err) {
+        errorDisplay.classList.remove('hidden');
+        document.getElementById('errorText').textContent = err.message;
+      } finally {
+        videoLoading.classList.add('hidden');
+        videoBtn.disabled = false;
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModals();
+    });
+  </script>
+</body>
+</html>
