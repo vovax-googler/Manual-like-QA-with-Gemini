@@ -1,6 +1,6 @@
 # Web manual-like QA with Gemini
 
-*Co-authored by **Vova Hotyakov** (Cloud Solution Architect & Developer)*
+*Co-authored by **Laura Bouaziz** (Cloud Solution Architect & Developer)*
 
 ---
 
